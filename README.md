@@ -1,14 +1,16 @@
-# 小 G 2.1 · ChatGPT Desktop Pet
+# 小 G 2.2 · ChatGPT Desktop Pet
 
 **目前仅支持 Windows 10 / 11 x64。macOS 版计划后续开发，暂无发布日期。**
 
-小 G 在电脑前工作时显示 **ChatGPT 登录的 Codex 五小时剩余额度和重置时间**。工作间隙，她会从屏幕边缘探头、偷玩手机，或者捧着一杯冰咖啡休息。六个日常动作期间，额度条暂时隐藏。
+小 G 在电脑前工作时显示 **ChatGPT 登录的 Codex 五小时剩余额度和重置时间**。工作间隙，她会盘腿坐在原地，伸手从袋里拿出薯片，咬一口，鼓着脸颊慢慢嚼。五个日常动作期间，额度条暂时隐藏。
 
-[**下载 Windows 便携版 v2.1（ZIP）**](https://github.com/leo-keep-up/chatgpt-desktop-pet/raw/refs/heads/main/ChatGPTPet-v2.1-win-x64.zip)　·　[旧版 v2.0](https://github.com/leo-keep-up/chatgpt-desktop-pet/raw/refs/heads/main/ChatGPTPet-v2.0-win-x64.zip)　·　[旧版 v0.1](https://github.com/leo-keep-up/chatgpt-desktop-pet/raw/refs/heads/main/ChatGPTPet-v0.1-win-x64.zip)
+[**下载 Windows 便携版 v2.2（ZIP）**](https://github.com/leo-keep-up/chatgpt-desktop-pet/raw/refs/heads/main/ChatGPTPet-v2.2-win-x64.zip)　·　[旧版 v2.1](https://github.com/leo-keep-up/chatgpt-desktop-pet/raw/refs/heads/main/ChatGPTPet-v2.1-win-x64.zip)　·　[旧版 v2.0](https://github.com/leo-keep-up/chatgpt-desktop-pet/raw/refs/heads/main/ChatGPTPet-v2.0-win-x64.zip)　·　[旧版 v0.1](https://github.com/leo-keep-up/chatgpt-desktop-pet/raw/refs/heads/main/ChatGPTPet-v0.1-win-x64.zip)
 
 > 只支持通过 ChatGPT 登录的 Codex 五小时窗口，不显示 ChatGPT 网页聊天消息余额、周额度或其他平台积分。本项目由个人开发，与 OpenAI 无隶属关系。
 
-![小 G 的六个日常动作](docs/images/actions.png)
+**2.2 更新**　新增「吃薯片」，移除「任务栏散步」和「边缘探头」，避免散步时角落出现闪烁的重复人物。小 G 会留在你放置的位置，程序也不再监听键盘空闲状态。
+
+![小 G 的五个日常动作](docs/images/actions.png)
 
 ## 开始使用
 
@@ -40,10 +42,9 @@
 ## 和小 G 互动
 
 - **办公模式**　自动陪伴默认开启。首次读取或检测到五小时剩余额度变化时，小 G 会回到电脑前动态办公。增加和减少都会重新计时，以接口返回的数值为准。
-- **行为模式**　连续 1 分钟额度不变并再次确认后，小 G 会轮流探头、摸鱼、喝冰咖啡、站立拉伸或后仰小睡，直到下一次检测到变化。动作速度不影响这一分钟。0% 时只趴桌休息，连接失败时显示办公状态和提示。关闭自动陪伴即可只看办公状态。
-- **离开电脑**　行为模式下，连续 10 分钟没有键盘操作，她会沿当前屏幕工作区底边散步。重新按键会走回办公位置。设置中可以模拟这段等待。
+- **行为模式**　连续 1 分钟额度不变并再次确认后，小 G 会轮流吃薯片、摸鱼、喝冰咖啡、站立拉伸或后仰小睡，直到下一次检测到变化。动作速度不影响这一分钟。0% 时只趴桌休息，连接失败时显示办公状态和提示。关闭自动陪伴即可只看办公状态。
 - **摸头与移动**　单击出现爱心，拖动人物或额度条可移动并记住办公位置。玩手机时将鼠标移近，会触发手机脱手的动作。
-- **点播**　右键人物选择「动作点播」，或双击打开设置。点播会循环播放，选择「回到电脑前」结束。手动点播散步时，按键不会打断循环。
+- **点播**　右键人物选择「动作点播」，或双击打开设置。点播会循环播放，选择「回到电脑前」结束。
 - **隐藏与恢复**　右键选择「隐藏到系统托盘」。双击托盘图标或再次运行 EXE 可以恢复。彻底关闭请在右键菜单中选择「退出」。
 
 ## 设置
@@ -54,11 +55,11 @@
 
 ## 额度连接与隐私
 
-桌宠通过本机 `codex app-server` 的 `account/rateLimits/read` 读取 Codex 的 300 分钟窗口，默认每 60 秒刷新。自动陪伴与动画同时开启时，刷新间隔最多 60 秒，满一分钟会再次核对。状态以每次成功读取为准，检测存在刷新和网络延迟。查询不会创建模型任务，不读取聊天内容或复制登录令牌。自动散步通过 Windows 键盘活动通知判断空闲，仅记录最近一次活动时间，不读取按键内容。
+桌宠通过本机 `codex app-server` 的 `account/rateLimits/read` 读取 Codex 的 300 分钟窗口，默认每 60 秒刷新。自动陪伴与动画同时开启时，刷新间隔最多 60 秒，满一分钟会再次核对。状态以每次成功读取为准，检测存在刷新和网络延迟。查询不会创建模型任务，不读取聊天内容或复制登录令牌。
 
 - **未找到 Codex**　请在设置里选择本机的 `codex.exe`，再点「立即刷新」。
 - **显示 --% 或数据未更新**　检查网络及登录状态。读取失败会保留本次运行中上次有效的数据，首次无数据时显示 --%。
 - **看不到桌宠**　检查托盘隐藏图标，或再次双击 EXE。若旧版仍在运行，请先从托盘退出旧版。
-- **使用限制**　独占全屏、系统安全桌面和混合缩放的多显示器环境下，置顶或贴边效果可能受影响。非底置任务栏时，散步沿工作区底边进行。
+- **使用限制**　独占全屏、系统安全桌面和混合缩放的多显示器环境下，置顶或定位效果可能受影响。
 
 人物由 AI 辅助绘制。灵感来自 [crosspet-codex-usage](https://github.com/SUXS-sudo/crosspet-codex-usage)。ChatGPT、Codex 等名称属于各自权利人。
